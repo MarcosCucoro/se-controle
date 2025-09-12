@@ -1,0 +1,384 @@
+/* ================================
+  Se Controle — Theme (CSS Vars)
+  ================================= */
+
+/* --------- PALETA (LIGHT) --------- */
+:root {
+  /* Cores principais */
+  --color-primary: #2196F3;
+  /* ação primária / toolbar */
+  --color-primary-contrast: #ffffff;
+
+  --color-success: #4CAF50;
+  /* receitas / positivo */
+  --color-error: #F44336;
+  /* despesas / negativo */
+  --color-warning: #FF9800;
+  /* pendente / atenção */
+
+  /* Neutros */
+  --color-bg: #F5F5F5;
+  /* fundo da página */
+  --color-surface: #FFFFFF;
+  /* cards/containers */
+  --color-border: #E0E0E0;
+  --color-text: #212121;
+  /* texto primário */
+  --color-text-2: #757575;
+  /* texto secundário */
+
+  /* Acentos opcionais */
+  --color-accent: #673AB7;
+
+  /* Semânticas (alias) */
+  --saldo-positive: var(--color-success);
+  --saldo-negative: var(--color-error);
+
+  /* UI tokens */
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow-1: 0 2px 6px rgba(0, 0, 0, .08);
+  --shadow-2: 0 8px 24px rgba(0, 0, 0, .12);
+  --gap: 12px;
+  --transition: 180ms ease;
+}
+
+/* --------- PALETA (DARK) ---------
+  Ative com .theme-dark no <body> ou container raiz,
+  ou deixe automático via prefers-color-scheme abaixo. */
+.theme-dark {
+  --color-primary: #6EC6FF;
+  --color-primary-contrast: #0B0F14;
+
+  --color-success: #6FD37A;
+  --color-error: #FF6B6B;
+  --color-warning: #FFB74D;
+
+  --color-bg: #0F1115;
+  --color-surface: #1A1D24;
+  --color-border: #2C313C;
+  --color-text: #E6EAF2;
+  --color-text-2: #AAB2C0;
+
+  --color-accent: #B39DDB;
+
+  --shadow-1: 0 2px 8px rgba(0, 0, 0, .5);
+  --shadow-2: 0 12px 30px rgba(0, 0, 0, .55);
+}
+
+/* --------- DARK automático (opcional) --------- */
+@media (prefers-color-scheme: dark) {
+  :root:not(.theme-force-light) {
+    /* aplica os mesmos tokens do .theme-dark */
+    --color-primary: #6EC6FF;
+    --color-primary-contrast: #0B0F14;
+
+    --color-success: #6FD37A;
+    --color-error: #FF6B6B;
+    --color-warning: #FFB74D;
+
+    --color-bg: #0F1115;
+    --color-surface: #1A1D24;
+    --color-border: #2C313C;
+    --color-text: #E6EAF2;
+    --color-text-2: #AAB2C0;
+
+    --color-accent: #B39DDB;
+
+    --shadow-1: 0 2px 8px rgba(0, 0, 0, .5);
+    --shadow-2: 0 12px 30px rgba(0, 0, 0, .55);
+  }
+}
+
+/* ========= RESET BÁSICO ========= */
+html,
+body {
+  height: 100%;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+body {
+  margin: 0;
+  font-family: Inter, Roboto, "Helvetica Neue", Arial, system-ui, -apple-system, sans-serif;
+}
+
+/* ========= UTILITÁRIOS ========= */
+.container {
+  width: min(1200px, 100% - 32px);
+  margin-inline: auto;
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+  padding: 16px;
+}
+
+.text-primary {
+  color: var(--color-primary) !important;
+}
+
+.text-success {
+  color: var(--color-success) !important;
+}
+
+.text-error {
+  color: var(--color-error) !important;
+}
+
+.text-warning {
+  color: var(--color-warning) !important;
+}
+
+.text-muted {
+  color: var(--color-text-2) !important;
+}
+
+.bg-surface {
+  background: var(--color-surface) !important;
+}
+
+.bg-primary {
+  background: var(--color-primary) !important;
+  color: var(--color-primary-contrast) !important;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+
+.kpi-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+  padding: 14px 16px;
+}
+
+.kpi-card .label {
+  color: var(--color-text-2);
+  font-weight: 700;
+}
+
+.kpi-card .value {
+  font-weight: 800;
+  font-size: 22px;
+}
+
+.kpi-card.positive .value {
+  color: var(--saldo-positive);
+}
+
+.kpi-card.negative .value {
+  color: var(--saldo-negative);
+}
+
+/* ========= BOTÕES (base) ========= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  cursor: pointer;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+}
+
+.btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+  box-shadow: var(--shadow-1);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-2);
+}
+
+/* ========= TABELAS ========= */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.table th,
+.table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.table th {
+  text-align: left;
+  color: var(--color-text-2);
+  font-weight: 800;
+}
+
+.table tr:hover td {
+  background: color-mix(in srgb, var(--color-primary) 6%, transparent);
+}
+
+.table .neg {
+  color: var(--color-error);
+  font-weight: 700;
+}
+
+/* ========= ANGULAR MATERIAL (ajustes usando vars) ========= */
+
+/* Toolbar */
+mat-toolbar,
+.mat-toolbar {
+  background: var(--color-primary) !important;
+  color: var(--color-primary-contrast) !important;
+}
+
+/* Card */
+.mdc-card,
+.mat-mdc-card {
+  background: var(--color-surface) !important;
+  color: var(--color-text) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow-1) !important;
+}
+
+/* Botões Material */
+.mat-mdc-raised-button.mat-primary,
+.mat-mdc-fab.mat-primary,
+.mat-mdc-mini-fab.mat-primary {
+  --mdc-protected-button-container-color: var(--color-primary) !important;
+  --mdc-protected-button-label-text-color: var(--color-primary-contrast) !important;
+}
+
+/* Campos (outline/fill) */
+.mat-mdc-form-field,
+.mat-mdc-text-field-wrapper {
+  color: var(--color-text) !important;
+}
+
+.mat-mdc-form-field.mat-focused .mdc-notched-outline__leading,
+.mat-mdc-form-field.mat-focused .mdc-notched-outline__notch,
+.mat-mdc-form-field.mat-focused .mdc-notched-outline__trailing {
+  border-color: var(--color-primary) !important;
+}
+
+.mdc-notched-outline__leading,
+.mdc-notched-outline__notch,
+.mdc-notched-outline__trailing {
+  border-color: var(--color-border) !important;
+}
+
+.mat-mdc-input-element::placeholder {
+  color: var(--color-text-2);
+  opacity: .9;
+}
+
+/* Select panel escuro (se usar panelClass="dark-select-panel") */
+.dark-select-panel .mat-mdc-select-panel {
+  background: var(--color-surface) !important;
+  color: var(--color-text) !important;
+  border: 1px solid var(--color-border);
+}
+
+.dark-select-panel .mat-mdc-option.mat-mdc-option-active {
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent) !important;
+}
+
+/* Datepicker overlay (mais escuro) */
+.cdk-overlay-container .mat-datepicker-content,
+.cdk-overlay-container .mat-calendar {
+  background: var(--color-surface) !important;
+  color: var(--color-text) !important;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+}
+
+.mat-calendar-body-selected {
+  background-color: var(--color-primary) !important;
+  color: var(--color-primary-contrast) !important;
+}
+
+/* Tabela Material: cabeçalho e hover */
+.mat-mdc-table {
+  background: var(--color-surface) !important;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.mat-mdc-header-cell {
+  color: var(--color-text-2) !important;
+  font-weight: 800 !important;
+}
+
+.mat-mdc-row:hover .mat-mdc-cell {
+  background: color-mix(in srgb, var(--color-primary) 6%, transparent);
+}
+
+/* Toasts (ngx-toastr) – exemplo simples */
+.toast-success {
+  background: var(--color-success) !important;
+  color: #fff !important;
+}
+
+.toast-error {
+  background: var(--color-error) !important;
+  color: #fff !important;
+}
+
+.toast-warning {
+  background: var(--color-warning) !important;
+  color: #111 !important;
+}
+
+/* ========= COMPONENTES FINANCEIROS ========= */
+.value-positive {
+  color: var(--saldo-positive);
+  font-weight: 800;
+}
+
+.value-negative {
+  color: var(--saldo-negative);
+  font-weight: 800;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.pill.receita {
+  color: var(--color-success);
+  border-color: color-mix(in srgb, var(--color-success) 30%, var(--color-border));
+}
+
+.pill.despesa {
+  color: var(--color-error);
+  border-color: color-mix(in srgb, var(--color-error) 30%, var(--color-border));
+}

@@ -1,0 +1,94 @@
+<section class="shell">
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="brand"></div>
+    <h1 class="title">Dashboard</h1>
+    <div class="profile"></div>
+
+
+    <div class="month-nav">
+      <button mat-icon-button (click)="prevMonth()"><mat-icon>chevron_left</mat-icon></button>
+      <div class="badge">{{ monthLabel() }}</div>
+      <button mat-icon-button (click)="nextMonth()"><mat-icon>chevron_right</mat-icon></button>
+    </div>
+  </header>
+
+  <!-- Cards -->
+  <div class="stats" *ngIf="data$ | async as d">
+    <mat-card class="stat cyan">
+      <div class="stat-header">
+        <span class="label">SALDO ATUAL</span>
+        <button mat-icon-button matSuffix type="button" (click)="hide = !hide" aria-label="Mostrar saldo">
+          <mat-icon>{{ hide ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+      </div>
+      <div class="stat-value" [ngClass]="{ 'saldo-negativo': saldo() < 0 }">
+        <span>
+          {{ hide ? '••••••' : (saldo() | currency:'BRL') }}
+        </span>
+      </div>
+      <div class="stat-badge">
+        <mat-icon>payments</mat-icon>
+      </div>
+    </mat-card>
+
+    <mat-card class="stat green">
+      <div class="stat-header">
+        <span class="label">RECEITAS</span>
+        <mat-icon class="muted"></mat-icon>
+      </div>
+      <div class="stat-value">
+        <span>
+          {{ totalReceitas() | currency:'BRL' }}
+        </span>
+      </div>
+      <div class="stat-badge">
+        <mat-icon>arrow_upward</mat-icon>
+      </div>
+    </mat-card>
+
+    <mat-card class="stat red">
+      <div class="stat-header">
+        <span class="label">DESPESAS</span>
+        <mat-icon class="muted"></mat-icon>
+      </div>
+      <div class="stat-value">
+        <span>
+          {{ totalDespesas() | currency:'BRL' }}
+        </span>
+      </div>
+      <div class="stat-badge">
+        <mat-icon>arrow_downward</mat-icon>
+      </div>
+    </mat-card>
+  </div>
+
+  <!-- Ações -->
+  <div class="actions">
+    <div class="action">
+      <button mat-fab class="fab dark" (click)="openAddTransactionModal()">
+        <mat-icon>add</mat-icon>
+      </button>
+      <span>NOVO</span>
+    </div>
+
+    <div class="action">
+      <button mat-fab class="fab dark" routerLink="/extract"><mat-icon>receipt_long</mat-icon></button>
+      <span>EXTRATO</span>
+    </div>
+
+    <div class="action">
+      <button mat-fab class="fab dark" routerLink="/grafic"><mat-icon>pie_chart</mat-icon></button>
+      <span>GRÁFICO</span>
+    </div>
+
+    <div class="action">
+      <button mat-fab class="fab dark" routerLink="/invest"><mat-icon>attach_money</mat-icon></button>
+      <span>INVESTIMENTO</span>
+    </div>
+  </div>
+</section>
+
+<!-- Modal de Novo Lançamento -->
+<app-add-transaction-modal [isVisible]="isModalVisible" (closeModal)="closeAddTransactionModal()">
+</app-add-transaction-modal>

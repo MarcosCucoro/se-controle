@@ -1,0 +1,97 @@
+<!-- Modal Overlay -->
+<div class="modal-overlay" *ngIf="isVisible" (click)="onOverlayClick($event)">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <h2 class="modal-title">NOVO LANÇAMENTO</h2>
+      <button class="close-btn" (click)="close()" aria-label="Fechar modal">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="modal-body">
+      <form [formGroup]="transactionForm" (ngSubmit)="onSubmit()">
+        <!-- Toggle Receita/Despesa -->
+        <div class="toggle-container">
+          <span class="toggle-label" [class.active]="transactionType==='receita'"
+            [class.receita]="transactionType==='receita'">RECEITA</span>
+          <div class="toggle-switch" (click)="toggleTransactionType()" [ngClass]="transactionType">
+            <div class="toggle-slider" [class.active]="transactionType==='despesa'"></div>
+          </div>
+
+          <span class="toggle-label" [class.active]="transactionType==='despesa'"
+            [class.despesa]="transactionType==='despesa'">DESPESA</span>
+        </div>
+
+        <div class="form-row">
+          <!-- Campo Valor -->
+          <div class="form-group">
+            <mat-form-field appearance="fill" class="form-field">
+              <mat-label>VALOR</mat-label>
+              <input matInput type="text" placeholder="R$ 0,00" formControlName="valor" (input)="onMoneyInput($event)"
+                inputmode="numeric" required />
+              <mat-error *ngIf="transactionForm.get('valor')?.hasError('required')">
+                Valor é obrigatório.
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <!-- Campo Descrição -->
+          <div class="form-group">
+            <!-- <label class="field-label">DESCRIÇÃO</label> -->
+            <mat-form-field appearance="fill" class="form-field">
+              <mat-label>DESCRIÇÃO</mat-label>
+              <input matInput placeholder="Digite uma descrição..." formControlName="descricao" required />
+              <mat-error *ngIf="transactionForm.get('descricao')?.hasError('required')">
+                Descrição é obrigatória.
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+        </div>
+
+        <!-- Campos Data e Categoria -->
+        <div class="form-row">
+          <!-- Campo Data -->
+          <div class="form-group half-width">
+            <mat-form-field appearance="fill" class="form-field">
+              <mat-label>DATA</mat-label>
+              <input matInput [matDatepicker]="picker" formControlName="data" placeholder="dd/mm/aaaa" required />
+              <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+              <mat-datepicker #picker></mat-datepicker>
+              <mat-error *ngIf="transactionForm.get('data')?.hasError('required')">
+                Data é obrigatória.
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <!-- Campo Categoria -->
+          <div class="form-group half-width">
+            <!-- <label class="field-label">CATEGORIA</label> -->
+            <mat-form-field appearance="fill" class="form-field">
+              <mat-label>CATEGORIA</mat-label>
+              <mat-select formControlName="categoria" placeholder="Selecione" panelClass="dark-select-panel" required>
+                <mat-option *ngFor="let categoria of getCategoriasFiltradas()" [value]="categoria.value">
+                  {{ categoria.label }}
+                </mat-option>
+              </mat-select>
+              <mat-error *ngIf="transactionForm.get('categoria')?.hasError('required')">
+                Categoria é obrigatória.
+              </mat-error>
+            </mat-form-field>
+          </div>
+        </div>
+
+
+        <!-- Botões de Ação -->
+        <div class="modal-actions">
+          <button type="button" mat-button class="cancel-btn" (click)="close()">Cancelar</button>
+          <button type="submit" mat-raised-button class="save-btn" [disabled]="!transactionForm.valid">
+            Salvar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

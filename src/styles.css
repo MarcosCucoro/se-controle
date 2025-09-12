@@ -1,0 +1,70 @@
+@import "ngx-toastr/toastr";
+@import 'custom-theme.css';
+/* You can add global styles to this file, and also import other style files */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Roboto", sans-serif;
+}
+
+s.mat-mdc-menu-panel {
+  background: #000000d4 !important;
+  color: #fff !important;
+}
+
+.mat-mdc-menu-item {
+  color: #fff !important;
+}
+
+.mat-mdc-menu-item .mat-icon {
+  color: #fff !important;
+}
+
+.mat-mdc-menu-item:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Painel do mat-select escuro */
+.dark-select-panel.mat-mdc-select-panel {
+  background: var(--color-surface) !important;
+  color: var(--color-text) !important;
+  border: 1px solid var(--color-border);
+}
+.dark-select-panel .mat-mdc-option {
+  color: var(--color-text) !important;
+  background: transparent !important;
+}
+.dark-select-panel .mat-mdc-option.mdc-list-item--selected,
+.dark-select-panel .mat-mdc-option:hover {
+  background: color-mix(in srgb, var(--color-primary) 10%, transparent) !important;
+}
+
+/* Datepicker escuro */
+.cdk-overlay-container .mat-datepicker-content,
+.cdk-overlay-container .mat-calendar,
+.cdk-overlay-container .mat-calendar-content {
+  background: var(--color-surface) !important;
+  color: var(--color-text) !important;
+  border: 1px solid var(--color-border);
+}
+.cdk-overlay-container .mat-calendar-table-header,
+.cdk-overlay-container .mat-calendar-body-label {
+  color: var(--color-text-2) !important;
+}
+.cdk-overlay-container .mat-calendar-body-cell-content {
+  color: var(--color-text) !important;
+  background: transparent !important;
+}
+.cdk-overlay-container .mat-calendar-body-cell:hover .mat-calendar-body-cell-content {
+  background: color-mix(in srgb, var(--color-primary) 10%, transparent) !important;
+}
+.cdk-overlay-container .mat-calendar-body-selected .mat-calendar-body-cell-content {
+  background: var(--color-primary) !important;
+  color: var(--color-primary-contrast) !important;
+}
+.cdk-overlay-container .mat-calendar-body-today:not(.mat-calendar-body-selected) .mat-calendar-body-cell-content {
+  border-color: var(--color-primary) !important;
+  color: var(--color-primary) !important;
+}
+

@@ -1,0 +1,159 @@
+/* Wrapper centralizado com fundo do tema */
+.login-wrapper {
+  min-height: 90dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* Card usando tokens do tema */
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-2);
+  padding: 20px 20px 12px;
+}
+
+/* Título */
+.title {
+  margin: 0 0 8px;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+
+/* Layout do formulário */
+.form {
+  display: grid;
+  gap: 16px;
+  padding: 12px 4px 0;
+}
+
+.field {
+  width: 100%;
+}
+
+/* -------- Ajustes Angular Material (MDC) para o card escuro -------- */
+.login-card .mat-mdc-form-field .mat-mdc-text-field-wrapper {
+  background: color-mix(in srgb, var(--color-surface) 100%, transparent);
+  border-radius: 10px;
+}
+
+.login-card .mat-mdc-form-field .mdc-notched-outline__leading,
+.login-card .mat-mdc-form-field .mdc-notched-outline__notch,
+.login-card .mat-mdc-form-field .mdc-notched-outline__trailing {
+  border-color: var(--color-border) !important;
+}
+
+.login-card .mat-mdc-form-field.mat-focused .mdc-notched-outline__leading,
+.login-card .mat-mdc-form-field.mat-focused .mdc-notched-outline__notch,
+.login-card .mat-mdc-form-field.mat-focused .mdc-notched-outline__trailing {
+  border-color: var(--color-primary) !important;
+}
+
+.login-card .mat-mdc-form-field .mat-mdc-input-element {
+  color: var(--color-text) !important;
+}
+
+.login-card .mat-mdc-form-field .mat-mdc-form-field-label {
+  color: var(--color-text-2) !important;
+  letter-spacing: 0.02em;
+}
+
+.login-card .mat-mdc-form-field .mat-mdc-form-field-error {
+  color: var(--color-error) !important;
+}
+
+.login-card .mat-mdc-form-field .mat-mdc-form-field-hint {
+  color: var(--color-text-2) !important;
+}
+
+.login-card .mat-mdc-icon-button {
+  color: var(--color-text-2);
+}
+
+/* -------- CTA (botão principal) -------- */
+.cta {
+  margin-top: 6px;
+  width: 100%;
+  border-radius: 999px;
+  padding: 12px 18px;
+  background: var(--color-primary) !important;
+  color: var(--color-primary-contrast) !important;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  box-shadow: var(--shadow-1);
+  transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+}
+
+.cta:hover:not([disabled]) {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-2);
+}
+
+.cta[disabled] {
+  opacity: 0.6;
+}
+
+.cta-icon {
+  margin-left: 6px;
+}
+
+/* -------- Rodapé com links -------- */
+.links {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 0.875rem;
+  padding: 8px 0 0;
+}
+
+.muted {
+  color: var(--color-text-2);
+  letter-spacing: 0.02em;
+}
+
+.link-blue,
+.link-white {
+  text-decoration: none;
+  font-weight: 800;
+  transition: color var(--transition), text-decoration var(--transition);
+}
+
+.link-blue {
+  color: color-mix(in srgb, var(--color-primary) 75%, #000 0%);
+}
+
+.link-white {
+  color: color-mix(in srgb, var(--color-text) 80%, #fff 20%);
+}
+
+.link-blue:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.link-white:hover {
+  color: var(--color-text);
+  text-decoration: underline;
+}
+
+/* -------- Responsivo -------- */
+@media (max-width: 480px) {
+  .login-card {
+    padding: 16px 16px 8px;
+  }
+
+  .title {
+    font-size: 1.75rem;
+  }
+}

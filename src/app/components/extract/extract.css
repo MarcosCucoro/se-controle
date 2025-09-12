@@ -1,0 +1,275 @@
+/* ===== Layout base ===== */
+.page {
+  padding: 16px;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+/* ===== Topbar ===== */
+.topbar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-weight: 900;
+  font-size: 28px;
+  letter-spacing: .04em;
+}
+
+.title {
+  margin: .25rem 0 0;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ===== Grid principal ===== */
+.content {
+  display: grid;
+  grid-template-columns: 1fr 4fr;
+  gap: 16px;
+  align-items: start;
+  max-height: calc(100vh - 112px);
+}
+
+@media (max-width: 900px) {
+  .content {
+    grid-template-columns: 1fr;
+    max-height: none;
+  }
+}
+
+.left-cards {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+/* ===== KPIs ===== */
+.kpi {
+  position: relative;
+  border-radius: var(--radius);
+  padding: 14px 14px 18px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-1);
+}
+
+.kpi .kpi-title {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-weight: 900;
+  font-size: 12px;
+  letter-spacing: .05em;
+  color: var(--color-text-2);
+}
+
+.kpi .kpi-value {
+  margin-top: 4px;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: .02em;
+}
+
+.kpi .kpi-value.neg {
+  color: var(--color-error);
+}
+
+/* Ícone circular */
+.kpi .kpi-icon {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface));
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+/* Variações semânticas */
+.kpi.saldo .kpi-icon {
+  background: color-mix(in srgb, var(--color-primary) 15%, var(--color-surface));
+}
+
+.kpi.receita .kpi-value {
+  color: var(--color-success);
+}
+
+.kpi.receita .kpi-icon {
+  background: color-mix(in srgb, var(--color-success) 18%, var(--color-surface));
+}
+
+.kpi.despesa .kpi-value {
+  color: var(--color-error);
+}
+
+.kpi.despesa .kpi-icon {
+  background: color-mix(in srgb, var(--color-error) 18%, var(--color-surface));
+}
+
+/* Quando saldo < 0 */
+.kpi.saldo.negativo .kpi-value {
+  color: var(--color-error);
+}
+
+/* ===== Ações circulares ===== */
+.actions {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  margin: 8px 0 12px;
+}
+
+.action {
+  width: 5rem;
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  color: var(--color-text);
+}
+
+.fab {
+  background: color-mix(in srgb, var(--color-surface) 92%, #000 8%);
+  color: var(--color-text);
+  box-shadow: var(--shadow-2);
+  border-radius: 2rem;
+  border: 1px solid var(--color-border);
+}
+
+.action span {
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: .5px;
+}
+
+/* ===== Card da tabela ===== */
+.table-card {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-radius: var(--radius);
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-1);
+}
+
+/* Navegação mensal */
+.month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 4px 0 8px;
+}
+
+.month-nav .badge {
+  background: color-mix(in srgb, var(--color-primary) 22%, var(--color-surface));
+  color: var(--color-text);
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  box-shadow: var(--shadow-1);
+}
+
+/* ===== Tabela com scroll e header fixo ===== */
+.table-scroll {
+  flex: 1 1 auto;
+  height: 55vh;
+  /* controla a área visível */
+  overflow-y: auto;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+}
+
+/* Material Table base */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table-scroll table {
+  min-width: 720px;
+}
+
+th,
+td {
+  padding: 12px 10px;
+  text-align: center;
+}
+
+/* Cabeçalho fixo */
+.table-scroll th[mat-header-cell] {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--color-primary) !important;
+  color: var(--color-primary-contrast) !important;
+  font-weight: 800;
+  text-align: center;
+  box-shadow: 0 1px 0 var(--color-border);
+}
+
+/* Linhas/células do Material (MDC) */
+.mat-mdc-table {
+  background: transparent !important;
+}
+
+.mat-mdc-header-row,
+.mat-mdc-row {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.mat-mdc-cell,
+.mat-mdc-header-cell {
+  color: var(--color-text) !important;
+}
+
+.mat-mdc-row:hover .mat-mdc-cell {
+  background: color-mix(in srgb, var(--color-primary) 6%, transparent);
+}
+
+/* Linha de despesa */
+.mat-mdc-row.row-despesa .mat-mdc-cell{
+  color: var(--color-error) !important;
+}
+
+/* Vazio */
+tr.empty td {
+  text-align: center;
+  padding: 24px;
+  color: var(--color-text-2);
+}
+
+/* Botões de ação da linha */
+.btn-editar {
+  color: color-mix(in srgb, var(--color-primary) 90%, #000 0%) !important;
+}
+
+.btn-excluir {
+  color: var(--color-error) !important;
+}
+
+/* ===== Ajustes finos Material dentro do card ===== */
+.table-card .mat-mdc-table .mat-mdc-header-cell {
+  font-weight: 900 !important;
+  letter-spacing: .04em;
+}

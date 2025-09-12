@@ -1,0 +1,54 @@
+<div class="page">
+  <header class="header">
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="brand"></div>
+      <h1 class="title">Gráfico</h1>
+      <div class="profile"></div>
+    </div>
+    <div class="month-nav">
+      <button mat-icon-button (click)="prevMonth()"><mat-icon>chevron_left</mat-icon></button>
+      <div class="badge">{{ monthLabel() }}</div>
+      <button mat-icon-button (click)="nextMonth()"><mat-icon>chevron_right</mat-icon></button>
+    </div>
+  </header>
+
+  <div>
+    <!-- Ações -->
+    <div class="actions">
+      <div class="action">
+        <button mat-fab class="fab" routerLink="/dashboard">
+          <mat-icon>dashboard</mat-icon>
+        </button>
+        <span>DASHBOARD</span>
+      </div>
+      <div class="action">
+        <button mat-fab class="fab" routerLink="/extract"><mat-icon>receipt_long</mat-icon></button>
+        <span>EXTRATO</span>
+      </div>
+      <div class="action">
+        <button mat-fab class="fab dark" routerLink="/invest"><mat-icon>attach_money</mat-icon></button>
+        <span>INVESTIMENTO</span>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="grid">
+    <mat-card class="card despesas">
+      <div class="card-title">
+        <mat-icon>pie_chart</mat-icon>
+        <span>Despesas por categoria</span>
+      </div>
+      <div class="chart-wrap"><canvas #chartDespesas></canvas></div>
+    </mat-card>
+
+    <mat-card class="card receitas">
+      <div class="card-title">
+        <mat-icon>pie_chart_outline</mat-icon>
+        <span>Receitas por categoria</span>
+      </div>
+      <div class="chart-wrap"><canvas #chartReceitas></canvas></div>
+    </mat-card>
+  </div>
+</div>

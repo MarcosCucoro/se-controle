@@ -1,0 +1,58 @@
+.brand-name {
+  font-family: "Righteous", sans-serif;
+  color: white;
+  font-size: 3rem;
+  text-align: justify;
+  padding: 1rem;
+}
+
+/* topbar dentro do container arredondado */
+.topbar {
+  height: 10%;
+  background: transparent;
+  color: #fff;
+  /* padding: 1rem 1rem 0rem 1rem; */
+}
+.logo {
+  height: 40px;    /* ajuste conforme seu design */
+  margin-right: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-badge {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #111;
+  color: #fff;
+  font-weight: 900;
+  letter-spacing: .04em;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.profile-btn {
+  color: #fff;
+  text-transform: none;
+  font-weight: 600;
+}
+
+.avatar {
+  font-size: 40px !important;
+  width: 40px !important;
+  height: 40px !important;
+}
+
+.profile-menu {
+  background: #00000054;
+  color: #fff;
+}
+

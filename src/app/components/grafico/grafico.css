@@ -1,0 +1,143 @@
+.page {
+  padding: 16px;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+/* ===== Header / Topbar ===== */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  flex-direction: column;
+}
+
+.topbar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-weight: 900;
+  font-size: 28px;
+  letter-spacing: .04em;
+}
+
+.title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ===== Navegação mensal ===== */
+.month-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge {
+  background: color-mix(in srgb, var(--color-primary) 22%, var(--color-surface));
+  color: var(--color-text);
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  box-shadow: var(--shadow-1);
+}
+
+/* ===== Ações circulares ===== */
+.actions {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  margin-bottom: 3rem;
+}
+
+.action {
+  width: 5rem;
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  color: var(--color-text);
+}
+
+.fab {
+  background: color-mix(in srgb, var(--color-surface) 92%, #000 8%);
+  color: var(--color-text);
+  box-shadow: var(--shadow-2);
+  border-radius: 2rem;
+  border: 1px solid var(--color-border);
+}
+
+.action span {
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: .5px;
+}
+
+/* ===== Grid dos cards ===== */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Card / Chart ===== */
+.card {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-radius: var(--radius);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-1);
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 900;
+  margin-bottom: 8px;
+  letter-spacing: .03em;
+  color: var(--color-text-2);
+}
+
+.card.despesas mat-icon {
+  color: var(--color-error);
+}
+
+.card.receitas mat-icon {
+  color: var(--color-success);
+}
+
+.chart-wrap {
+  position: relative;
+  height: 380px;
+}
+
+/* Deixe o canvas herdar o fundo/transparência para funcionar bem no dark mode */
+.chart-wrap canvas {
+  background: transparent;
+}
+
+

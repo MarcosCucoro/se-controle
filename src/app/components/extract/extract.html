@@ -1,0 +1,133 @@
+<div class="page">
+  <!-- Topbar -->
+  <header class="topbar">
+    <div>
+      <div class="brand"></div>
+      <h1 class="title">Extrato</h1>
+      <div class="profile"></div>
+    </div>
+    <div>
+      <!-- Ações -->
+      <div class="actions">
+        <div class="action">
+          <button mat-fab class="fab" routerLink="/dashboard">
+            <mat-icon>dashboard</mat-icon>
+          </button>
+          <span>DASHBOARD</span>
+        </div>
+        <div class="action">
+          <button mat-fab class="fab" (click)="openAddTransactionModal()">
+            <mat-icon>add</mat-icon>
+          </button>
+          <span>NOVO</span>
+        </div>
+        <div class="action">
+          <button mat-fab class="fab" routerLink="/grafic"><mat-icon>pie_chart</mat-icon></button>
+          <span>GRÁFICO</span>
+        </div>
+        <div class="action">
+          <button mat-fab class="fab dark" routerLink="/invest"><mat-icon>attach_money</mat-icon></button>
+          <span>INVESTIMENTO</span>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="content">
+    <!-- Coluna esquerda: cards -->
+    <section class="left-cards">
+      <mat-card class="kpi saldo" [ngClass]="{ negativo: saldo() < 0 }">
+        <div class="kpi-title">
+          <span>SALDO ATUAL</span>
+          <button mat-icon-button matSuffix type="button" (click)="hide = !hide" aria-label="Mostrar saldo">
+            <mat-icon>{{ hide ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+
+        </div>
+        <div class="kpi-value" [ngClass]="{ neg: saldo() < 0 }">
+          {{ hide ? '••••••' : saldo() | currency : 'BRL' : 'symbol' : '1.2-2' }}
+        </div>
+        <div class="kpi-icon"><mat-icon>account_balance_wallet</mat-icon></div>
+      </mat-card>
+
+      <mat-card class="kpi receita">
+        <div class="kpi-title"><span>RECEITAS</span></div>
+        <div class="kpi-value">
+          {{ totalReceitas() | currency : 'BRL' : 'symbol' : '1.2-2' }}
+        </div>
+        <div class="kpi-icon"><mat-icon>arrow_upward</mat-icon></div>
+      </mat-card>
+
+      <mat-card class="kpi despesa">
+        <div class="kpi-title"><span>DESPESAS</span></div>
+        <div class="kpi-value neg">
+          {{ totalDespesas() | currency : 'BRL' : 'symbol' : '1.2-2' }}
+        </div>
+        <div class="kpi-icon"><mat-icon>arrow_downward</mat-icon></div>
+      </mat-card>
+    </section>
+
+    <!-- Miolo: ações + tabela -->
+    <section class="main">
+
+      <!-- Tabela + Navegação mensal -->
+      <mat-card class="table-card">
+        <div class="month-nav">
+          <button mat-icon-button (click)="prevMonth()"><mat-icon>chevron_left</mat-icon></button>
+          <div class="badge">{{ monthLabel() }}</div>
+          <button mat-icon-button (click)="nextMonth()"><mat-icon>chevron_right</mat-icon></button>
+        </div>
+
+        <!-- 👇 wrapper com overflow -->
+        <div class="table-scroll">
+          <table mat-table [dataSource]="dataSource" class="mat-elevation-z0">
+            <ng-container matColumnDef="data">
+              <th mat-header-cell *matHeaderCellDef>DATA</th>
+              <td mat-cell *matCellDef="let t">{{ t.data | date : 'dd/MM/yyyy' }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="descricao">
+              <th mat-header-cell *matHeaderCellDef>DESCRIÇÃO</th>
+              <td mat-cell *matCellDef="let t">{{ t.descricao }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="categoria">
+              <th mat-header-cell *matHeaderCellDef>CATEGORIA</th>
+              <td mat-cell *matCellDef="let t">{{ t.categoria }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="valor">
+              <th mat-header-cell *matHeaderCellDef>VALOR</th>
+              <td mat-cell *matCellDef="let t" [ngClass]="{ neg: typeOf(t) === 'despesa' }">
+                {{ formatValue(t) | currency : 'BRL' : 'symbol' : '1.2-2' }}
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="acoes">
+              <th mat-header-cell *matHeaderCellDef>AÇÕES</th>
+              <td mat-cell *matCellDef="let t">
+                <button mat-icon-button class="btn-editar" matTooltip="Editar" (click)="editar(t)">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button mat-icon-button class="btn-excluir" matTooltip="Excluir" (click)="excluir(t)">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns"
+            [class.row-despesa]="typeOf(row) === 'despesa'"
+              ></tr>
+            <tr class="empty" *ngIf="dataSource.data.length === 0">
+              <td colspan="5">Nenhuma transação neste mês.</td>
+            </tr>
+          </table>
+        </div>
+      </mat-card>
+    </section>
+  </div>
+</div>
+
+<!-- Modal de Novo Lançamento -->
+<app-add-transaction-modal [isVisible]="isModalVisible" (closeModal)="closeAddTransactionModal()">
+</app-add-transaction-modal>
